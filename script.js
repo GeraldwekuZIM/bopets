@@ -126,24 +126,34 @@ quoteForm?.addEventListener("submit", (event) => {
     service: "Service Request",
     hire: "Equipment Hire Request",
     emergency: "Emergency Assistance"
-  }[intent];
+  }[intent] || "Service Request";
 
-  const lines = [
+  const value = (name) => String(formData.get(name) || "").trim();
+
+  const requiredLines = [
     `BOPETS ${label}`,
-    `Full Name: ${formData.get("name") || ""}`,
-    `Company: ${formData.get("company") || ""}`,
-    `Phone: ${formData.get("phone") || ""}`,
-    `Email: ${formData.get("email") || ""}`,
-    `Machine Type / Model: ${formData.get("equipment") || ""}`,
-    `Location: ${formData.get("location") || ""}`,
-    `Required Service: ${formData.get("service") || ""}`,
-    `Urgency: ${formData.get("urgency") || ""}`,
-    `Machine Problem / Request: ${formData.get("problem") || ""}`,
-    `Message: ${formData.get("message") || ""}`
+    "Hello BOPETS, I need assistance with heavy equipment.",
+    `Name: ${value("name")}`,
+    `Phone: ${value("phone")}`,
+    `Machine: ${value("equipment")}`,
+    `Location: ${value("location")}`,
+    `Service Needed: ${value("service")}`,
+    `Urgency: ${value("urgency")}`
   ];
 
+  const optionalLines = [
+    ["Company", value("company")],
+    ["Email", value("email")],
+    ["Problem / Request", value("problem")],
+    ["Additional Details", value("message")]
+  ]
+    .filter(([, text]) => text)
+    .map(([labelText, text]) => `${labelText}: ${text}`);
+
+  const lines = [...requiredLines, ...optionalLines, "Please respond with the next step."];
+
   const message = encodeURIComponent(lines.join("\n"));
-  formNote.textContent = "Opening WhatsApp with your BOPETS request...";
+  formNote.textContent = "Opening WhatsApp with a clean BOPETS request summary...";
   window.open(`https://wa.me/${primaryPhone}?text=${message}`, "_blank", "noopener");
 });
 

@@ -1,13 +1,11 @@
-const CACHE_NAME = "bopets-site-v1";
+const CACHE_NAME = "bopets-site-v2-client";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
-  "./styles.css?v=20260602",
-  "./styles.css?v=20260603",
+  "./styles.css?v=20260602-client",
   "./script.js",
-  "./script.js?v=20260602",
-  "./script.js?v=20260603",
+  "./script.js?v=20260602-client",
   "./manifest.webmanifest",
   "./favicon.svg"
 ];
