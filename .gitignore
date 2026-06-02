@@ -1,0 +1,11 @@
+.tmp/
+*.log
+
+# Local QA screenshots and captures
+bopets-*.png
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+

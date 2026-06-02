@@ -1,0 +1,17 @@
+{
+  "name": "BOPETS Diesel Plant Fitting & Heavy Equipment Services",
+  "short_name": "BOPETS",
+  "description": "Diesel plant fitting, heavy equipment repairs, emergency breakdown response, and yellow equipment hire across Zimbabwe.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#F4B400",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
